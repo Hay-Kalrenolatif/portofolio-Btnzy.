@@ -1,5 +1,5 @@
 # Btanzy.
-Hi There
+
 
 # Nuxt Minimal Starter
 
