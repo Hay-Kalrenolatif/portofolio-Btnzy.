@@ -218,7 +218,7 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
 
 ---
 
-## 6. Urutan eksekusi besok (perkiraan)
+## 6. Urutan eksekusi (perkiraan)
 
 | Blok | Tugas | Estimasi |
 |---|---|---:|
