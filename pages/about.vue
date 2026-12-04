@@ -37,14 +37,14 @@ const timeline = [
         <div class="rounded-lg border border-[#FFD700]/25 bg-[#080A12]/70 p-6 backdrop-blur-sm">
           <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">Ringkasan</p>
           <p class="mt-4 text-sm leading-relaxed text-zinc-300">
-            Halo, saya <span class="text-[#FFD700]">Btanzy</span>. Saya menikmati pekerjaan di
+            Halo, saya <span class="text-[#FFD700]">Hay Kalrenolatif</span>. Saya menikmati pekerjaan di
             persimpangan antara desain dan kode: membuat antarmuka yang terasa hidup tanpa
             mengorbankan kejelasan dan performa.
           </p>
           <p class="mt-4 text-sm leading-relaxed text-zinc-400">
             Saat ini saya banyak bekerja dengan ekosistem Vue/Nuxt, Tailwind CSS, dan Three.js
-            untuk eksperimen visual. Saya percaya detail kecil — ritme spasi, transisi, dan
-            tipografi — yang membuat sebuah produk terasa selesai.
+            untuk eksperimen visual web. Saya percaya detail kecil — ritme spasi, transisi, dan
+            tipografi — yang membuat sebuah produk terasa selesai, salain itu saya juga mengerjakan proyek mobile-web panel dengan integrasi API ke satu database terpusat.
           </p>
         </div>
 
@@ -85,7 +85,7 @@ const timeline = [
           <p class="font-mono text-[10px] uppercase tracking-[0.3em] text-[#FFD700]/80">
             Ketersediaan
           </p>
-          <p class="mt-3 text-sm text-zinc-300">
+          <p class="mt-3 text-sm font-medium text-zinc-200">
             Terbuka untuk proyek freelance, kolaborasi, dan peluang penuh waktu.
           </p>
           <NuxtLink

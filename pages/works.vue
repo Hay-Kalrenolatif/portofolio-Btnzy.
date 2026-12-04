@@ -5,7 +5,17 @@ const { setSceneMode } = useShaderState()
 
 onMounted(() => setSceneMode('work'))
 
-const projects = [
+type Project = {
+  code: string
+  title: string
+  type: string
+  year: string
+  description: string
+  tags: string[]
+  repo?: string
+}
+
+const projects: Project[] = [
   {
     code: 'PRJ-01',
     title: 'Gold Shader Portfolio',
@@ -35,12 +45,13 @@ const projects = [
   },
   {
     code: 'PRJ-04',
-    title: 'Mobile Wallet UI',
-    type: 'Flutter',
+    title: 'Flutter Double Panel-Fullstack',
+    type: 'Flutter / Fullstack / Supabase / AI Orchestration',
     year: '2024',
     description:
-      'Eksplorasi antarmuka dompet digital dengan alur transaksi yang sederhana dan jelas.',
-    tags: ['Flutter', 'Dart', 'UI Kit'],
+      'Aplikasi Flutter dengan layout double panel dan backend fullstack, menghubungkan antarmuka mobile ke API secara end-to-end.',
+    tags: ['Flutter', 'Dart', 'Fullstack', 'Supabase'],
+    repo: 'https://github.com/Hay-Kalrenolatif/FullstackProject.git',
   },
 ]
 </script>
@@ -54,18 +65,23 @@ const projects = [
       </div>
 
       <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-        KARYA<span class="text-[#FFD700]">.LOG</span>
+        KARYA<span class="text-[#FFD700]"> .LOG</span>
       </h1>
       <p class="mt-3 max-w-2xl text-sm leading-relaxed text-zinc-400">
-        Kumpulan proyek yang saya kerjakan — dari antarmuka produk sampai eksperimen visual.
+        Kumpulan proyek yang saya kerjakan — dari antarmuka produk sampai eksperimen visual dan integrasi aplikasi.
       </p>
     </header>
 
     <div class="grid gap-5 md:grid-cols-2">
-      <article
+      <component
+        :is="project.repo ? 'a' : 'article'"
         v-for="project in projects"
         :key="project.code"
-        class="group rounded-lg border border-white/10 bg-[#080A12]/70 p-5 backdrop-blur-sm transition hover:border-[#FFD700]/50 hover:bg-[#0B0E18]/80"
+        :href="project.repo"
+        :target="project.repo ? '_blank' : undefined"
+        :rel="project.repo ? 'noopener noreferrer' : undefined"
+        class="group block rounded-lg border border-white/10 bg-[#080A12]/70 p-5 backdrop-blur-sm transition hover:border-[#FFD700]/50 hover:bg-[#0B0E18]/80"
+        :class="project.repo ? 'cursor-pointer focus:outline-none focus-visible:border-[#FFD700] focus-visible:ring-2 focus-visible:ring-[#FFD700]/40' : ''"
       >
         <div class="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
           <span>{{ project.code }}</span>
@@ -91,7 +107,14 @@ const projects = [
             {{ tag }}
           </li>
         </ul>
-      </article>
+
+        <span
+          v-if="project.repo"
+          class="mt-4 inline-flex items-center gap-1 font-mono text-[10px] uppercase tracking-[0.25em] text-[#FFD700]/70 transition group-hover:text-[#FFD700]"
+        >
+          Lihat Repo <span aria-hidden="true">↗</span>
+        </span>
+      </component>
     </div>
 
     <div class="mt-12 flex justify-center">

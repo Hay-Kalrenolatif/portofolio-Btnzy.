@@ -6,9 +6,9 @@ const { setSceneMode } = useShaderState()
 onMounted(() => setSceneMode('home'))
 
 const stats = [
-  { label: 'STATUS', value: 'ONLINE' },
-  { label: 'FOKUS', value: 'WEB UI / 3D' },
-  { label: 'BASIS', value: 'INDONESIA' },
+  { label: 'STATUS', value: 'Fresh Graduate' },
+  { label: 'FOKUS', value: 'WEB &  Mobile UI / Fullstack' },
+  { label: 'COUNTRY', value: 'INDONESIA' },
 ]
 </script>
 
@@ -28,7 +28,7 @@ const stats = [
 
         <h1 class="mt-4 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">
           BTANZY
-          <span class="block text-[#FFD700]">.SYS</span>
+          <span class="block text-[#FFD700]">.Vis</span>
         </h1>
 
         <p class="mt-6 max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base">
@@ -57,7 +57,7 @@ const stats = [
       <div class="rounded-lg border border-[#FFD700]/25 bg-[#080A12]/70 p-5 backdrop-blur-md">
         <div class="mb-4 flex items-center justify-between border-b border-white/10 pb-3 font-mono text-[10px] uppercase tracking-[0.3em] text-zinc-500">
           <span>Console</span>
-          <span class="text-[#FFD700]">v4.7</span>
+          <span class="text-[#FFD700]">v1.0</span>
         </div>
 
         <dl class="space-y-3">

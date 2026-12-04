@@ -6,9 +6,10 @@ const { setSceneMode } = useShaderState()
 onMounted(() => setSceneMode('contact'))
 
 const channels = [
-  { label: 'Email', value: 'hello@btanzy.dev', href: 'mailto:hello@btanzy.dev' },
-  { label: 'GitHub', value: 'github.com/btanzy', href: 'https://github.com/btanzy' },
-  { label: 'Instagram', value: '@btanzy', href: 'https://instagram.com/btanzy' },
+  { label: 'Email', value: 'btanzy05@gmail.com', href: 'mailto:btanzy05@gmail.com' },
+  { label: 'GitHub', value: 'github.com/Hay-Kalrenolatif', href: 'https://github.com/Hay-Kalrenolatif' },
+  { label: 'Instagram', value: '@botan.gelap', href: 'https://www.instagram.com/botan.gelap/' },
+  { label: 'Whatsapp', value: '+62 83825968533', href: 'https://wa.me/6283825968533' },
 ]
 </script>
 
@@ -21,7 +22,7 @@ const channels = [
       </div>
 
       <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-6xl">
-        CONTACT<span class="text-[#FFD700]">.SYS</span>
+        CONTACT<span class="text-[#FFD700]">.ME</span>
       </h1>
       <p class="mt-3 max-w-xl text-sm leading-relaxed text-zinc-400">
         Punya ide, pertanyaan, atau ingin bekerja sama? Kirim pesan dan saya akan membalas
@@ -73,7 +74,7 @@ const channels = [
           </div>
           <div class="flex items-center justify-between gap-4">
             <dt class="font-mono text-[10px] uppercase tracking-[0.25em] text-zinc-500">Tipe Proyek</dt>
-            <dd class="text-zinc-300">Web / UI / 3D</dd>
+            <dd class="text-zinc-300">Web / UI / Mobile</dd>
           </div>
         </dl>
 
