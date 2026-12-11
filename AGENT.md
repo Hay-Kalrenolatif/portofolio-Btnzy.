@@ -272,3 +272,40 @@ Environment: runtime node 26.9.0 · my-bad 1.3.1
 | Dashboard | Cloudflare → Workers & Pages |
 | Branch produksi | `main` |
 | Deploy | Otomatis via integrasi Git Cloudflare |
+
+### 9.4 Status handoff — 2026-12-11
+
+**Live:** `https://portofolio-btnzy.btanzy05.workers.dev` (Cloudflare Workers, Nuxt/Nitro SSR)
+**Commit aplikasi terakhir:** `6832b03` (`main` sinkron dengan `origin/main`, working tree bersih)
+
+**Sudah selesai & terverifikasi:**
+
+- `npm run typecheck` dan `npm run generate` sukses.
+- Route `/`, `/works`, `/about`, `/contact` → 200; route tidak ada → 404 HTML.
+- Meta SEO (`lang`, description, OG/Twitter, theme-color) dan `og:url` sudah memakai URL Workers.
+- Security header HTML + aset (`nosniff`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`) aktif.
+- HTTP → HTTPS redirect `301`; `Strict-Transport-Security` aktif.
+- Aset `/_nuxt/*` memakai cache `immutable` dan kompresi Brotli.
+- Notice performa mobile ada di bundle produksi.
+- `README.md` dan `AGENT.md` sudah diperbarui.
+
+**Sisa pekerjaan (opsional, belum dikerjakan):**
+
+- [ ] Buat `error.vue` custom — 404 saat ini masih halaman default Nuxt (bahasa Inggris).
+- [ ] Jalankan Lighthouse mobile (target Performance ≥ 90; bundle ±223 kB gzip).
+- [ ] Uji lintas browser/device (Chrome, Firefox, Safari iOS, Chrome Android).
+- [ ] Cek ulang link PRJ-04, email, WhatsApp, dan Instagram di produksi.
+- [ ] Putuskan apakah tetap di Workers SSR atau pindah ke Pages static.
+- [ ] Rapikan duplikasi `Cache-Control` pada `_headers` (kosmetik).
+
+**Melanjutkan pekerjaan:**
+
+```bash
+git pull
+npm ci
+npm run dev
+npm run typecheck
+npm run generate
+```
+
+Push ke `main` akan memicu build & deploy otomatis di Cloudflare.
