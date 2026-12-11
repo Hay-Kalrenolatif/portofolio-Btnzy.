@@ -30,9 +30,21 @@ npm run typecheck  # cek TypeScript
 
 Output produksi berada di **`.output/public`**.
 
-## Deploy — Cloudflare Pages
+## Deploy — Cloudflare Workers (live)
 
-Gunakan integrasi Git (bukan upload manual) agar setiap push ke `main` otomatis ter-deploy.
+URL produksi: **https://portofolio-btnzy.btanzy05.workers.dev**
+
+Deployment berjalan sebagai **Cloudflare Worker** (Nuxt/Nitro SSR), bukan Pages statis. Setiap push ke `main` memicu build dan deploy ulang lewat integrasi Git.
+
+Catatan:
+
+- `public/_headers` mengatur cache dan security header untuk aset statis (`/_nuxt/*`).
+- Security header untuk response HTML diatur lewat `routeRules` di `nuxt.config.ts`.
+- `og:url` mengikuti `siteUrl` di `nuxt.config.ts`; perbarui jika domain berubah.
+
+### Alternatif: Cloudflare Pages (static)
+
+Jika ingin hosting statis murni:
 
 | Setting | Value |
 |---|---|
@@ -41,14 +53,6 @@ Gunakan integrasi Git (bukan upload manual) agar setiap push ke `main` otomatis 
 | Build output directory | `.output/public` |
 | Production branch | `main` |
 | Environment variable | `NODE_VERSION=22` |
-
-Langkah singkat:
-
-1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
-2. Pilih repo `portofolio-Btnzy.` (perhatikan titik di akhir nama repo).
-3. Isi pengaturan build seperti tabel di atas.
-4. Deploy, lalu buka `https://<nama-project>.pages.dev`.
-5. Jika nama project bukan `btanzy-portfolio`, perbarui `siteUrl` di `nuxt.config.ts` agar `og:url` benar.
 
 `public/_headers` otomatis ikut ter-copy ke output dan mengatur cache asset serta header keamanan.
 

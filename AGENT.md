@@ -1,6 +1,6 @@
 # AGENT.md — Rencana Deploy Cloudflare Pages & Optimasi Performa
 
-> **Status dokumen:** IMPLEMENTASI — Jalur A (config produksi + persiapan deploy) selesai 2026-12-11. Optimasi performa (FASE 1) sengaja ditunda: Three.js dipertahankan sebagai batasan arsitektur.
+> **Status dokumen:** IMPLEMENTASI — Jalur A (config produksi + persiapan deploy) selesai 2026-12-11. Live di Cloudflare Workers: `https://portofolio-btnzy.btanzy05.workers.dev`. Optimasi performa (FASE 1) sengaja ditunda: Three.js dipertahankan sebagai batasan arsitektur.
 > **Repo:** `github.com/Hay-Kalrenolatif/portofolio-Btnzy.` (nama repo berakhiran titik)
 > **Stack:** Nuxt 4.7 · Vue 3.5 · Three.js 0.187 · Tailwind CSS · `vite-plugin-glsl`
 
@@ -163,24 +163,17 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
 
 ### FASE 3 — Deploy Cloudflare Pages
 
-- [ ] **T08 — Buat project Pages (Git integration)**
-  - Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git → pilih repo.
-  - Pengaturan build:
-    | Setting | Value |
-    |---|---|
-    | Framework preset | None |
-    | Build command | `npm run generate` |
-    | Build output directory | `.output/public` |
-    | Production branch | `main` |
-    | Env var | `NODE_VERSION=22` |
-  - Nama project (menentukan subdomain gratis), contoh: `btanzy-portfolio`
-    → **`https://btanzy-portfolio.pages.dev`**
-  - **AC:** build pertama sukses, URL produksi terbuka.
+- [x] **T08 — Deploy produksi (Cloudflare Workers, Git integration)** ✅ 2026-12-11
+  - Deploy aktual memakai **Cloudflare Workers**, bukan Pages statis.
+  - URL: `https://portofolio-btnzy.btanzy05.workers.dev`
+  - Setiap push ke `main` memicu build & deploy ulang.
+  - **AC:** build pertama sukses, URL produksi terbuka. ✅
 
-- [ ] **T09 — Verifikasi domain & HTTPS**
-  - Pastikan HTTPS aktif dan redirect HTTP → HTTPS.
-  - Cek cache: response `/_nuxt/*.js` memiliki `cache-control: immutable`.
-  - Cek kompresi: response `content-encoding: br` (atau `gzip`).
+- [x] **T09 — Verifikasi domain & HTTPS** ✅ 2026-12-11
+  - HTTPS aktif; route `/`, `/works`, `/about`, `/contact` mengembalikan 200.
+  - Route tidak ada mengembalikan status 404.
+  - Asset `/_nuxt/*` memiliki `cache-control: public, max-age=31536000, immutable`.
+  - Response dikompresi `br` (Brotli). ✅
 
 - [ ] **T10 — (Opsional) CLI deploy alternatif**
   - `npx wrangler pages deploy .output/public --project-name=btanzy-portfolio`
@@ -274,8 +267,8 @@ Environment: runtime node 26.9.0 · my-bad 1.3.1
 
 | Item | Nilai |
 |---|---|
-| URL produksi | `https://<project>.pages.dev` (diisi setelah T08) |
+| URL produksi | `https://portofolio-btnzy.btanzy05.workers.dev` |
+| Platform | Cloudflare Workers (Nuxt/Nitro SSR) |
 | Dashboard | Cloudflare → Workers & Pages |
 | Branch produksi | `main` |
-| Build command | `npm run generate` |
-| Output | `.output/public` |
+| Deploy | Otomatis via integrasi Git Cloudflare |

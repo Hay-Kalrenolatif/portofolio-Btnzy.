@@ -1,7 +1,7 @@
 import glsl from 'vite-plugin-glsl'
 
-// Ganti nilai ini jika nama project Cloudflare Pages berbeda.
-const siteUrl = 'https://btanzy-portfolio.pages.dev'
+// URL produksi saat ini (Cloudflare Workers).
+const siteUrl = 'https://portofolio-btnzy.btanzy05.workers.dev'
 const description =
   'Portofolio Hay Kalrenolatif (Btanzy) — creative developer yang membangun antarmuka web cepat dan eksperimental dengan Nuxt, Vue, dan WebGL.'
 
@@ -15,6 +15,16 @@ export default defineNuxtConfig({
   css: ['~/assets/css/main.css'],
   nitro: {
     preset: 'static',
+  },
+  routeRules: {
+    '/**': {
+      headers: {
+        'X-Content-Type-Options': 'nosniff',
+        'X-Frame-Options': 'SAMEORIGIN',
+        'Referrer-Policy': 'strict-origin-when-cross-origin',
+        'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      },
+    },
   },
   vite: {
     plugins: [glsl()],
