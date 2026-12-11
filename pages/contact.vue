@@ -79,7 +79,7 @@ const channels = [
         </dl>
 
         <a
-          href="mailto:hello@btanzy.dev?subject=Halo%20Btanzy"
+          href="mailto:btanzy05@gmail.com?subject=Halo%20Btanzy"
           class="mt-8 inline-flex w-full items-center justify-center gap-2 rounded border border-[#FFD700]/60 bg-[#FFD700]/10 px-5 py-3 font-mono text-xs uppercase tracking-[0.25em] text-[#FFD700] transition hover:bg-[#FFD700] hover:text-black"
         >
           Tulis Email

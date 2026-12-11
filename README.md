@@ -1,78 +1,71 @@
-# Btanzy.
+# Btanzy. — Portfolio
 
+Portofolio pribadi **Hay Kalrenolatif (Btanzy)**: antarmuka bergaya HUD dengan aksen emas dan latar shader WebGL.
 
-# Nuxt Minimal Starter
+## Stack
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+- **Nuxt 4** / Vue 3
+- **Tailwind CSS**
+- **Three.js + GLSL** (`vite-plugin-glsl`)
+- **Static Site Generation (SSG)** — output siap di-hosting sebagai file statis
 
-## Setup
+## Development
 
-Make sure to install dependencies:
-
-```bash
-# npm
-npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
+Node **22 LTS** disarankan (lihat `.nvmrc`).
 
 ```bash
-# npm
+npm ci
 npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
 ```
 
-## Production
+Dev server berjalan di `http://localhost:3000`.
 
-Build the application for production:
+## Build & Preview
 
 ```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+npm run generate   # menghasilkan .output/public
+npm run preview    # pratinjau hasil build produksi
+npm run typecheck  # cek TypeScript
 ```
 
-Locally preview production build:
+Output produksi berada di **`.output/public`**.
 
-```bash
-# npm
-npm run preview
+## Deploy — Cloudflare Pages
 
-# pnpm
-pnpm preview
+Gunakan integrasi Git (bukan upload manual) agar setiap push ke `main` otomatis ter-deploy.
 
-# yarn
-yarn preview
+| Setting | Value |
+|---|---|
+| Framework preset | `None` |
+| Build command | `npm run generate` |
+| Build output directory | `.output/public` |
+| Production branch | `main` |
+| Environment variable | `NODE_VERSION=22` |
 
-# bun
-bun run preview
+Langkah singkat:
+
+1. Cloudflare Dashboard → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Pilih repo `portofolio-Btnzy.` (perhatikan titik di akhir nama repo).
+3. Isi pengaturan build seperti tabel di atas.
+4. Deploy, lalu buka `https://<nama-project>.pages.dev`.
+5. Jika nama project bukan `btanzy-portfolio`, perbarui `siteUrl` di `nuxt.config.ts` agar `og:url` benar.
+
+`public/_headers` otomatis ikut ter-copy ke output dan mengatur cache asset serta header keamanan.
+
+## Catatan Performa
+
+- Bundle awal saat ini **±217 kB gzip**, didominasi **Three.js**.
+- Renderer WebGL/Three.js **sengaja dipertahankan** sebagai bagian dari arsitektur visual; optimasi renderer ditunda.
+- Karena itu, pengunjung di perangkat mobile/tablet melihat pemberitahuan singkat agar membuka situs di laptop/PC untuk pengalaman paling lancar.
+
+## Struktur Singkat
+
 ```
-
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+app.vue                        # shell + background + navbar + notice
+components/GoldShaderCanvas.client.vue  # renderer Three.js
+components/HudNavbar.vue       # navigasi HUD
+components/PerformanceNotice.client.vue # notice mobile
+pages/                         # /, /works, /about, /contact
+composables/useShaderState.ts  # state transisi shader antar halaman
+public/                        # favicon, robots.txt, _headers
+```

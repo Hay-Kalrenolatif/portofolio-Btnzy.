@@ -44,7 +44,7 @@ const timeline = [
           <p class="mt-4 text-sm leading-relaxed text-zinc-400">
             Saat ini saya banyak bekerja dengan ekosistem Vue/Nuxt, Tailwind CSS, dan Three.js
             untuk eksperimen visual web. Saya percaya detail kecil — ritme spasi, transisi, dan
-            tipografi — yang membuat sebuah produk terasa selesai, salain itu saya juga mengerjakan proyek mobile-web panel dengan integrasi API ke satu database terpusat.
+            tipografi — yang membuat sebuah produk terasa selesai. Selain itu, saya juga mengerjakan proyek mobile-web panel dengan integrasi API ke satu database terpusat.
           </p>
         </div>
 

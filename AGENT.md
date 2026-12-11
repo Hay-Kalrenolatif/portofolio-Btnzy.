@@ -1,7 +1,7 @@
 # AGENT.md — Rencana Deploy Cloudflare Pages & Optimasi Performa
 
-> **Status dokumen:** PLANNING — belum ada perubahan kode yang dilakukan.
-> **Repo:** `github.com/Hay-Kalrenolatif/portofolio-Btnzy`
+> **Status dokumen:** IMPLEMENTASI — Jalur A (config produksi + persiapan deploy) selesai 2026-12-11. Optimasi performa (FASE 1) sengaja ditunda: Three.js dipertahankan sebagai batasan arsitektur.
+> **Repo:** `github.com/Hay-Kalrenolatif/portofolio-Btnzy.` (nama repo berakhiran titik)
 > **Stack:** Nuxt 4.7 · Vue 3.5 · Three.js 0.187 · Tailwind CSS · `vite-plugin-glsl`
 
 ---
@@ -71,11 +71,9 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
 
 ### FASE 0 — Housekeeping & error `parentNode`
 
-- [ ] **T00-1 — Commit pekerjaan yang tertunda**
-  - Saat ini ada 4 file modified: `pages/about.vue`, `pages/contact.vue`, `pages/index.vue`, `pages/works.vue`.
-  - Review diff, lalu commit dengan pesan jelas (mis. `feat: update works card + contact channels`).
-  - Push ke `main` supaya Cloudflare bisa build dari source terbaru.
-  - **AC:** `git status` bersih, `origin/main` = lokal.
+- [x] **T00-1 — Commit pekerjaan yang tertunda** ✅ 2026-12-11
+  - Working tree bersih dan `main` sudah sinkron dengan `origin/main`.
+  - **AC:** `git status` bersih, `origin/main` = lokal. ✅
 
 - [ ] **T00-2 — Reproduksi & perbaiki error `parentNode`**
   - Konteks investigasi sebelumnya:
@@ -93,11 +91,13 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
   - **Catatan:** `my-bad` adalah dependency dev Nuxt (bukan kode proyek). Jangan menambah
     workaround di kode aplikasi tanpa bukti stack trace.
 
-- [ ] **T00-3 — Nonaktifkan DevTools di build produksi**
-  - `nuxt.config.ts`: `devtools: { enabled: false }` (atau kondisional `process.env.NODE_ENV === 'development'`).
-  - **AC:** tidak ada script/overlay devtools di HTML hasil `generate`.
+- [x] **T00-3 — Nonaktifkan DevTools di build produksi** ✅ 2026-12-11
+  - `nuxt.config.ts`: `devtools` aktif secara default, dinonaktifkan lewat override `$production`.
+  - **AC:** tidak ada script/overlay devtools di HTML hasil `generate`. ✅
 
 ### FASE 1 — Optimasi performa (target utama)
+
+> **Keputusan 2026-12-11:** FASE 1 **ditunda**. Renderer Three.js dipertahankan sebagai batasan arsitektur; bundle ±217 kB gzip diterima. Pengunjung mobile diberi notice performa lewat `PerformanceNotice.client.vue`.
 
 - [ ] **T01 — Ganti Three.js dengan WebGL2 murni**
   - Alasan: satu-satunya kebutuhan render adalah **fullscreen quad + fragment shader** + efek bloom.
@@ -143,35 +143,23 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
 
 ### FASE 2 — Konfigurasi produksi & SEO
 
-- [ ] **T05 — `nuxt.config.ts` produksi**
-  - `nitro: { preset: 'static' }` (eksplisit).
-  - `devtools: { enabled: false }`.
-  - `app.head`:
-    - `htmlAttrs: { lang: 'id' }`
-    - `title` default + `titleTemplate`
-    - `meta`: `description`, `og:title`, `og:description`, `og:type`, `og:url`,
-      `twitter:card`, `theme-color` (`#05050a`)
-    - `link`: favicon
-  - **AC:** view-source 1 halaman produksi memuat semua meta; tidak ada `devtools`.
+- [x] **T05 — `nuxt.config.ts` produksi** ✅ 2026-12-11
+  - `nitro: { preset: 'static' }` eksplisit.
+  - `devtools` dinonaktifkan pada build produksi lewat `$production` override.
+  - `app.head`: `lang: 'id'`, title default, `description`, OG/Twitter, `theme-color` (`#05050a`), favicon.
+  - `titleTemplate` tidak dipakai karena setiap halaman sudah menetapkan judul lengkap.
+  - **AC:** meta terverifikasi di HTML hasil `generate`. ✅
 
-- [ ] **T06 — File statis hosting (`public/`)**
-  - `public/_headers` (Cloudflare Pages):
-    ```
-    /_nuxt/*
-      Cache-Control: public, max-age=31536000, immutable
-    /*
-      X-Content-Type-Options: nosniff
-      Referrer-Policy: strict-origin-when-cross-origin
-    ```
-  - `public/robots.txt`: tambahkan `Sitemap:` hanya jika nanti memakai sitemap; saat ini cukup `Allow`.
-  - Pastikan `public/404.html` dihasilkan oleh Nuxt (generate sudah membuat `404.html`).
-  - **AC:** `_headers` ikut ter-copy ke `.output/public`; header benar setelah deploy.
+- [x] **T06 — File statis hosting (`public/`)** ✅ 2026-12-11
+  - `public/_headers`: cache `immutable` untuk `/_nuxt/*` + security headers.
+  - `public/robots.txt` dipertahankan; `404.html` dihasilkan Nuxt.
+  - **AC:** `_headers` ikut ter-copy ke `.output/public`. ✅
 
-- [ ] **T07 — Pin versi Node**
-  - Tambah `.nvmrc` berisi `22`.
-  - Tambah `"engines": { "node": ">=22.12.0" }` di `package.json`.
-  - Cloudflare Pages: set env `NODE_VERSION=22`.
-  - **AC:** build Cloudflare sukses tanpa warning versi Node.
+- [x] **T07 — Pin versi Node** ✅ 2026-12-11
+  - `.nvmrc` berisi `22`.
+  - `"engines": { "node": ">=22.12.0" }` di `package.json`.
+  - Cloudflare Pages: set env `NODE_VERSION=22` saat membuat project.
+  - **AC:** konfigurasi siap; verifikasi warning versi dilakukan saat build Cloudflare pertama.
 
 ### FASE 3 — Deploy Cloudflare Pages
 
@@ -212,9 +200,9 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
   - DevTools Network: total JS+CSS transfer ≤ **150 kB gzip**.
   - Tidak ada error di console browser; animasi berhenti saat tab hidden.
 
-- [ ] **T13 — Dokumentasi**
-  - Update `README.md`: bagian "Deploy" (URL produksi, build command, output dir, Node 22).
-  - Catat hasil akhir di **Lampiran** `AGENT.md`.
+- [x] **T13 — Dokumentasi** ✅ 2026-12-11
+  - `README.md` memuat stack, perintah build, dan langkah deploy Cloudflare Pages.
+  - Catatan performa + keputusan menunda FASE 1 ditambahkan.
 
 ---
 
@@ -267,6 +255,7 @@ mentah), diukur dengan gzip/brotli. Harus diukur ulang setelah setiap fase.
 | Tanggal | Kondisi | Total JS+CSS (gzip) | Catatan |
 |---|---|---:|---|
 | 2026-12-02 | Baseline (Three.js) | 215.7 kB | main chunk 194.1 kB gz |
+| 2026-12-11 | Jalur A (Three.js dipertahankan) | 217.5 kB | main chunk 195.6 kB gz |
 | — | Setelah FASE 1 | — | isi setelah T04 |
 | — | Final (produksi) | — | isi setelah T12 |
 
